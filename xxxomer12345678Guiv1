@@ -1,0 +1,496 @@
+-- xxxomer12345678 Gui V1 ULTRA MEGA SUNUCU YOK EDİCİ MOD (ÇALIŞAN SÜRÜM)
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local Debris = game:GetService("Debris")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "xxxomer12345678GuiV1_ULTIMATE"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local Frame = Instance.new("Frame")
+Frame.Name = "MainFrame"
+Frame.BackgroundColor3 = Color3.new(0,0,0)
+Frame.BackgroundTransparency = 0.2
+Frame.Size = UDim2.new(0, 480, 0, 220)
+Frame.Position = UDim2.new(0, 10, 0, 50)
+Frame.BorderSizePixel = 0
+Frame.Parent = ScreenGui
+Frame.ClipsDescendants = true
+
+-- Dragging
+local dragging, dragInput, dragStart, startPos
+Frame.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		dragging = true
+		dragStart = input.Position
+		startPos = Frame.Position
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+Frame.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement then
+		dragInput = input
+	end
+end)
+UserInputService.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		local delta = input.Position - dragStart
+		Frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+	end
+end)
+
+local buttonSize = UDim2.new(0, 110, 0, 50)
+local buttonPadding = 12
+local buttonsPerRow = 4
+
+local function createButton(name, pos)
+	local btn = Instance.new("TextButton")
+	btn.Name = name.."Button"
+	btn.Text = name
+	btn.Font = Enum.Font.GothamBlack
+	btn.TextSize = 18
+	btn.TextColor3 = Color3.fromRGB(255, 70, 70)
+	btn.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
+	btn.BorderSizePixel = 0
+	btn.Size = buttonSize
+	btn.Position = pos
+	btn.AutoButtonColor = false
+	btn.Parent = Frame
+	
+	local uic = Instance.new("UIStroke")
+	uic.Thickness = 3
+	uic.Color = Color3.fromRGB(255, 0, 0)
+	uic.Parent = btn
+	
+	btn.MouseEnter:Connect(function()
+		TweenService:Create(btn, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(90, 0, 0)}):Play()
+	end)
+	btn.MouseLeave:Connect(function()
+		TweenService:Create(btn, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(40, 0, 0)}):Play()
+	end)
+	
+	return btn
+end
+
+local buttons = {
+	"HİNT % MUSİC",
+	"c00lkidd song Funk",
+	"Jumpscare",
+	"Wonga",
+	"888",
+	"FİX GAME 🏴‍☠️",
+	"Sparta remix",
+	"NUKER",
+	"SERVER MELTDOWN",
+	"BLACKHOLE"
+}
+
+for i, name in ipairs(buttons) do
+	local row = math.floor((i-1)/buttonsPerRow)
+	local col = (i-1) % buttonsPerRow
+	local x = (buttonSize.X.Offset + buttonPadding) * col
+	local y = (buttonSize.Y.Offset + buttonPadding) * row
+	createButton(name, UDim2.new(0, x, 0, y))
+end
+
+local activeSounds = {}
+local function playSoundLoop(soundId, volume, pitch)
+	pitch = pitch or 1
+	volume = volume or 1
+	local sound = Instance.new("Sound")
+	sound.SoundId = "rbxassetid://"..tostring(soundId)
+	sound.Volume = volume
+	sound.PlaybackSpeed = pitch
+	sound.Looped = true
+	sound.Parent = SoundService
+	sound:Play()
+	Debris:AddItem(sound, 600)
+	table.insert(activeSounds, sound)
+	return sound
+end
+
+-- HİNT % MUSİC
+Frame:FindFirstChild("HİNT % MUSİCButton").MouseButton1Click:Connect(function()
+	local hintGui = Instance.new("ScreenGui", LocalPlayer.PlayerGui)
+	hintGui.Name = "HintGui"
+	local hintFrame = Instance.new("Frame", hintGui)
+	hintFrame.BackgroundColor3 = Color3.fromRGB(0,0,0)
+	hintFrame.BackgroundTransparency = 0.7
+	hintFrame.Size = UDim2.new(1,0,1,0)
+	
+	local hintText = Instance.new("TextLabel", hintFrame)
+	hintText.Text = "xxxomer12345678 FİXXED THE GAME 🏴‍☠️\n\nFor the script  https://discord.gg/p2T7fJrDnm"
+	hintText.TextColor3 = Color3.fromRGB(255, 80, 80)
+	hintText.Font = Enum.Font.GothamBlack
+	hintText.TextSize = 30
+	hintText.Size = UDim2.new(0.85,0,0,130)
+	hintText.Position = UDim2.new(0.075,0,0.5,-65)
+	hintText.BackgroundTransparency = 1
+	hintText.TextWrapped = true
+	hintText.TextYAlignment = Enum.TextYAlignment.Center
+	hintText.TextXAlignment = Enum.TextXAlignment.Center
+	
+	playSoundLoop(139488665764275, 5) -- ULTRA VOLUME & LOOP
+	
+	delay(15, function()
+		hintGui:Destroy()
+	end)
+end)
+
+-- c00lkidd song Funk
+Frame:FindFirstChild("c00lkidd song FunkButton").MouseButton1Click:Connect(function()
+	playSoundLoop(100828050594137, 5)
+end)
+
+-- Jumpscare (tam ekran, ses sonsuz)
+Frame:FindFirstChild("JumpscareButton").MouseButton1Click:Connect(function()
+	local jsGui = Instance.new("ScreenGui", LocalPlayer.PlayerGui)
+	jsGui.Name = "JumpscareGui"
+	local jsImage = Instance.new("ImageLabel", jsGui)
+	jsImage.Size = UDim2.new(1,0,1,0)
+	jsImage.Position = UDim2.new(0,0,0,0)
+	jsImage.BackgroundTransparency = 1
+	jsImage.Image = "rbxassetid://6031079497"
+	jsImage.ZIndex = 99999
+	
+	playSoundLoop(94101820818178, 5)
+	
+	delay(12, function()
+		jsGui:Destroy()
+	end)
+end)
+
+-- Wonga
+Frame:FindFirstChild("WongaButton").MouseButton1Click:Connect(function()
+	playSoundLoop(94101820818178, 5)
+end)
+
+-- 888 ULTRA MEGA YIKIM SUNUCU FELAKETİ
+Frame:FindFirstChild("888Button").MouseButton1Click:Connect(function()
+	local cc = Instance.new("ColorCorrectionEffect")
+	cc.TintColor = Color3.fromRGB(255, 0, 0)
+	cc.Contrast = 2
+	cc.Saturation = 2
+	cc.Parent = Lighting
+	
+	local blur = Instance.new("BlurEffect")
+	blur.Size = 20
+	blur.Parent = Lighting
+	
+	local bloom = Instance.new("BloomEffect")
+	bloom.Intensity = 5
+	bloom.Threshold = 0.1
+	bloom.Parent = Lighting
+	
+	local players = Players:GetPlayers()
+	for _, plr in pairs(players) do
+		if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+			for _, part in pairs(plr.Character:GetChildren()) do
+				if part:IsA("BasePart") then
+					part.Material = Enum.Material.Neon
+					part.Color = Color3.fromRGB(255, 0, 0)
+					part.Reflectance = 0.3
+					part.Transparency = 0
+					part.Anchored = false
+				end
+			end
+		end
+	end
+	
+	local trembleTime = tick()
+	local duration = 20
+	local conn
+	conn = RunService.RenderStepped:Connect(function()
+		local elapsed = tick() - trembleTime
+		if elapsed > duration then
+			conn:Disconnect()
+			cc:Destroy()
+			blur:Destroy()
+			bloom:Destroy()
+			for _, plr in pairs(players) do
+				if plr.Character then
+					for _, part in pairs(plr.Character:GetChildren()) do
+						if part:IsA("BasePart") then
+							part.Material = Enum.Material.SmoothPlastic
+							part.Color = Color3.new(1,1,1)
+							part.Reflectance = 0
+							part.Transparency = 0
+							part.Anchored = true
+						end
+					end
+				end
+			end
+		else
+			local trembleAmount = math.sin(elapsed * 80) * 0.06
+			cc.TintColor = Color3.fromRGB(255, math.clamp(10 + trembleAmount*245, 0, 255), math.clamp(10 + trembleAmount*245, 0, 255))
+		end
+	end)
+end)
+
+-- FİX GAME 🏴‍☠️ ULTRA MEGA YIKIM + KORKU
+Frame:FindFirstChild("FİX GAME 🏴‍☠️Button").MouseButton1Click:Connect(function()
+	playSoundLoop(99907604701668, 6, 0.163)
+	
+	for _, model in pairs(Workspace:GetDescendants()) do
+		if model:IsA("BasePart") and not model.Name:match("FixBlockUltra") then
+			-- Yazı
+			if not model:FindFirstChild("FixTagUltra") then
+				local billboard = Instance.new("BillboardGui", model)
+				billboard.Name = "FixTagUltra"
+				billboard.Adornee = model
+				billboard.Size = UDim2.new(0, 160, 0, 50)
+				billboard.StudsOffset = Vector3.new(0, model.Size.Y + 1.5, 0)
+				billboard.AlwaysOnTop = true
+				
+				local label = Instance.new("TextLabel", billboard)
+				label.Text = "xxxomer12345678 fixxed Game 😈"
+				label.BackgroundTransparency = 1
+				label.TextColor3 = Color3.fromRGB(255, 20, 20)
+				label.Font = Enum.Font.GothamBlack
+				label.TextSize = 24
+				label.Size = UDim2.new(1,0,1,0)
+				label.TextStrokeTransparency = 0
+				label.TextWrapped = true
+			end
+			
+			-- Dev blok ultra güçlü yıkım
+			local bigBlock = Instance.new("Part", Workspace)
+			bigBlock.Size = Vector3.new(60, 60, 60)
+			bigBlock.Anchored = true
+			bigBlock.CanCollide = false
+			bigBlock.Material = Enum.Material.Neon
+			bigBlock.Color = Color3.fromRGB(255, 0, 0)
+			bigBlock.Transparency = 0.3
+			bigBlock.CFrame = model.CFrame * CFrame.new(0, 70, 0)
+			bigBlock.Name = "FixBlockUltra"local smoke = Instance.new("Smoke", bigBlock)
+			smoke.RiseVelocity = 30
+			smoke.Opacity = 1
+			smoke.Color = Color3.fromRGB(255, 0, 0)
+			smoke.Size = 35
+			
+			local fire = Instance.new("Fire", bigBlock)
+			fire.Heat = 120
+			fire.Size = 40
+			fire.Color = Color3.fromRGB(255, 50, 50)
+			fire.SecondaryColor = Color3.fromRGB(150, 0, 0)
+			
+			-- Kırmızı partiküller oyunculardan fırlıyor ultra hızlı
+			for _, plr in pairs(Players:GetPlayers()) do
+				if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+					local part = Instance.new("Part", Workspace)
+					part.Size = Vector3.new(1,1,1)
+					part.Transparency = 1
+					part.Anchored = true
+					part.CanCollide = false
+					part.CFrame = plr.Character.HumanoidRootPart.CFrame
+					
+					local particles = Instance.new("ParticleEmitter", part)
+					particles.Texture = "rbxassetid://258128463"
+					particles.Rate = 1000
+					particles.Lifetime = NumberRange.new(6)
+					particles.Speed = NumberRange.new(15,20)
+					particles.Color = ColorSequence.new(Color3.fromRGB(255,0,0))
+					particles.Size = NumberSequence.new(3)
+					particles.EmissionDirection = Enum.NormalId.Top
+					particles.LightEmission = 1
+					
+					Debris:AddItem(part, 25)
+				end
+			end
+			
+			-- Ultra yıkım animasyonu (katı parçalama, hızla savrulma)
+			spawn(function()
+				local duration = 10
+				local startTime = tick()
+				while tick() - startTime < duration and bigBlock and bigBlock.Parent do
+					for _, part in pairs(Workspace:GetChildren()) do
+						if part:IsA("BasePart") and part ~= bigBlock then
+							if (part.Position - bigBlock.Position).Magnitude < 120 then
+								part.Anchored = false
+								part.Velocity = Vector3.new(
+									math.random(-400,400),
+									math.random(500,700),
+									math.random(-400,400)
+								)
+								part.RotVelocity = Vector3.new(
+									math.random(-30,30),
+									math.random(-30,30),
+									math.random(-30,30)
+								)
+								part.Material = Enum.Material.Neon
+								part.Color = Color3.fromRGB(255, 30, 30)
+								part.Reflectance = 0.5
+								part.Transparency = math.clamp(part.Transparency - 0.1, 0, 1)
+							end
+						end
+					end
+					wait(0.05)
+				end
+				if bigBlock and bigBlock.Parent then
+					bigBlock:Destroy()
+				end
+			end)
+		end
+	end
+end)
+
+-- Sparta remix
+Frame:FindFirstChild("Sparta remixButton").MouseButton1Click:Connect(function()
+	playSoundLoop(99907604701668, 5, 0.131)
+end)
+
+-- NUKER - Oyundaki tüm parçaları parçalar ve oyunculara mega kuvvet verir
+Frame:FindFirstChild("NUKERButton").MouseButton1Click:Connect(function()
+	local radius = 250
+	for _, part in pairs(Workspace:GetDescendants()) do
+		if part:IsA("BasePart") and (part.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= radius then
+			part.Anchored = false
+			part.Velocity = Vector3.new(
+				math.random(-700,700),
+				math.random(800,1200),
+				math.random(-700,700)
+			)
+			part.RotVelocity = Vector3.new(
+				math.random(-40,40),
+				math.random(-40,40),
+				math.random(-40,40)
+			)
+			part.Material = Enum.Material.Neon
+			part.Color = Color3.fromRGB(255, 40, 40)
+			part.Reflectance = 0.6
+		end
+	end
+	
+	-- Oyunculara uçuş efekti ve titreme
+	for _, plr in pairs(Players:GetPlayers()) do
+		if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+			local hrp = plr.Character.HumanoidRootPart
+			hrp.Velocity = Vector3.new(0, 250, 0)
+			if plr == LocalPlayer then
+				local shake = Instance.new("ScreenGui", plr.PlayerGui)
+				shake.Name = "ShakeEffect"
+				local frame = Instance.new("Frame", shake)
+				frame.Size = UDim2.new(1,0,1,0)
+				frame.BackgroundTransparency = 0.7
+				frame.BackgroundColor3 = Color3.fromRGB(255,0,0)
+				Debris:AddItem(shake, 10)
+			end
+		end
+	end
+end)
+
+-- SERVER MELTDOWN - Tüm oyuncuları ve modelleri alt üst eder
+Frame:FindFirstChild("SERVER MELTDOWNButton").MouseButton1Click:Connect(function()
+	for _, plr in pairs(Players:GetPlayers()) do
+		if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+			local hrp = plr.Character.HumanoidRootPart
+			hrp.Anchored = false
+			hrp.Velocity = Vector3.new(
+				math.random(-1000,1000),
+				math.random(1200,1800),
+				math.random(-1000,1000)
+			)
+		end
+	end
+	
+	for _, part in pairs(Workspace:GetDescendants()) do
+		if part:IsA("BasePart") then
+			part.Anchored = false
+			part.Velocity = Vector3.new(
+				math.random(-1000,1000),
+				math.random(1200,1800),
+				math.random(-1000,1000)
+			)
+			part.RotVelocity = Vector3.new(
+				math.random(-50,50),
+				math.random(-50,50),
+				math.random(-50,50)
+			)
+			part.Material = Enum.Material.Neon
+			part.Color = Color3.fromRGB(255, 0, 0)
+			part.Reflectance = 0.7
+		end
+	end
+	
+	local cc = Instance.new("ColorCorrectionEffect")
+	cc.TintColor = Color3.fromRGB(255, 50, 50)
+	cc.Contrast = 3
+	cc.Saturation = 3
+	cc.Parent = Lighting
+
+	local blur = Instance.new("BlurEffect")
+	blur.Size = 30
+	blur.Parent = Lighting
+	
+	Debris:AddItem(cc, 30)
+	Debris:AddItem(blur, 30)
+end)
+
+-- BLACKHOLE - Ortada dev kara delik yaratır, çevreyi yok eder
+Frame:FindFirstChild("BLACKHOLEButton").MouseButton1Click:Connect(function()
+	local hole = Instance.new("Part", Workspace)
+	hole.Name = "BlackHole"
+	hole.Size = Vector3.new(50,50,50)
+	hole.Shape = Enum.PartType.Ball
+	hole.Material = Enum.Material.Neon
+	hole.Color = Color3.fromRGB(0, 0, 0)
+	hole.Anchored = true
+	hole.CanCollide = false
+	hole.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, -10, 0)
+	hole.Transparency = 0.1
+	
+	local pulse = Instance.new("ParticleEmitter", hole)
+	pulse.Texture = "rbxassetid://258128463"
+	pulse.Rate = 1500
+	pulse.Lifetime = NumberRange.new(2)
+	pulse.Speed = NumberRange.new(0,0)
+	pulse.Size = NumberSequence.new(5)
+	pulse.Color = ColorSequence.new(Color3.new(0,0,0))
+	pulse.LightEmission = 1
+	pulse.Enabled = true
+	
+	local suckRadius = 100
+	local suckForce = 2000
+	
+	local duration = 20
+	local startTime = tick()
+	
+	local connection
+	connection = RunService.Heartbeat:Connect(function()
+		local elapsed = tick() - startTime
+		if elapsed > duration then
+			connection:Disconnect()
+			hole:Destroy()
+			return
+		end
+		
+		for _, part in pairs(Workspace:GetDescendants()) do
+			if part:IsA("BasePart") and part.Anchored == false and (part.Position - hole.Position).Magnitude <= suckRadius then
+				local direction = (hole.Position - part.Position).Unit
+				part.Velocity = direction * suckForce
+			end
+		end
+		
+		for _, plr in pairs(Players:GetPlayers()) do
+			if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+				local hrp = plr.Character.HumanoidRootPart
+				if (hrp.Position - hole.Position).Magnitude <= suckRadius then
+					local dir = (hole.Position - hrp.Position).Unit
+					hrp.Velocity = dir * suckForce
+				end
+			end
+		end
+	end)
+end)
